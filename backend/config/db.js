@@ -1,0 +1,18 @@
+require('dotenv').config();
+const mongoose = require('mongoose');
+const dns = require('dns');
+
+// Фикс для SRV-запросов — используем Google DNS
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    console.log(`MongoDB подключена: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`Ошибка подключения: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+module.exports = connectDB;
